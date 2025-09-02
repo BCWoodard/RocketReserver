@@ -74,14 +74,17 @@ class LaunchListViewModel: ObservableObject {
         }
     }
     
+    @MainActor
     func loadMoreLaunchesIfTheyExist() {
-        guard let connection = self.lastConnection else {
-                self.loadMoreLaunches(from: nil)
-                return
-            }
-            guard connection.hasMore else {
-                return
-            }
-            self.loadMoreLaunches(from: connection.cursor)
+        // Avoid issuing another request if on is already in flight
+        guard activeRequest == nil else { return }
+        
+        if let connection = lastConnection {
+            guard connection.hasMore else { return }
+            loadMoreLaunches(from: connection.cursor)
+        } else {
+            // Initial page
+            loadMoreLaunches(from: nil)
+        }
     }
 }

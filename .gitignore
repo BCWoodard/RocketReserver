@@ -1,0 +1,16 @@
+    # Xcode
+    .DS_Store
+    *.xcodeproj/xcuserdata/
+    *.xcuserdatad/
+    DerivedData/
+    build/
+
+    # Swift Package Manager
+    .swiftpm/xcode/package.xcworkspace/
+    .swiftpm/xcode/xcuserdata/
+    .swiftpm/xcode/DerivedData/
+
+    # Other
+    *.swp
+    .env
+    .env.*
